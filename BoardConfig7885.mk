@@ -57,6 +57,12 @@ BOARD_HAS_SCALER_ALIGN_RESTRICTION := true
 # LIBHWJPEG
 TARGET_USES_UNIVERSAL_LIBHWJPEG := true
 
+# LIBHDR
+# Pre-bp builds got the default hdrInterface.h on every SoC except exynos9630
+# (libhdr-common-headers/Android.mk); hwc.mk's libhdr_header_version makes that
+# opt-in now, so opt in to keep libhwc2.1 on the same header hwc3 already gets.
+BOARD_USES_DEFAULT_LIBHDR_HEADER := true
+
 # Acryl
 BOARD_LIBACRYL_DEFAULT_COMPOSITOR := fimg2d_8895
 BOARD_LIBACRYL_DEFAULT_SCALER := mscl_9810
