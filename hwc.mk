@@ -113,9 +113,9 @@ $(call soong_config_set_bool,exynos_hwc,USE_NOT_RESERVED_FIELD,true)
 endif
 
 # The variant must match the one hwc3 receives from the plain
-# `libhdrinterface_header` make module (exynos/libhdr-common-headers/Android.mk),
-# which exports the default header for every SoC except exynos9630. Left unset,
-# libhwc2.1 links no header library at all and cannot find
+# `libhdrinterface_header` header library
+# (exynos/libhdr-common-headers/Android.bp), which exports the default header.
+# Left unset, libhwc2.1 links no header library at all and cannot find
 # <hardware/exynos/hdrInterface.h>.
 ifeq ($(BOARD_USES_DEFAULT_LIBHDR_HEADER), true)
 $(call soong_config_set,exynos_hwc,libhdr_header_version,default)
