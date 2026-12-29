@@ -38,7 +38,7 @@ $(call soong_config_set_bool,exynos_hwc,USES_ARCH_ARM64,true)
 endif
 
 ifeq ($(BOARD_USES_DECON_64BIT_ADDRESS), true)
-$(call soong_config_set,exynos_hwc,USES_DECON_64BIT_ADDRESS,true)
+$(call soong_config_set_bool,exynos_hwc,USES_DECON_64BIT_ADDRESS,true)
 endif
 
 ifeq ($(SOONG_CONFIG_sgr_enable_sajc), true)
